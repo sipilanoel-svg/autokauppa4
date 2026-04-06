@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ari Sipilä Oy</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#0a0a0a;
+  color:white;
+}
+
+/* NAV */
+nav {
+  position:fixed;
+  top:0;
+  right:0;
+  padding:20px;
+  z-index:1000;
+}
+
+.menu-btn {
+  font-size:24px;
+  cursor:pointer;
+}
+
+.menu {
+  position:fixed;
+  top:0;
+  right:-250px;
+  width:250px;
+  height:100%;
+  background:#111;
+  transition:0.3s;
+  padding:20px;
+}
+
+.menu a {
+  display:block;
+  color:white;
+  text-decoration:none;
+  margin:15px 0;
+}
+
+/* HERO */
+.hero {
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation:fade 2s;
+}
+
+.hero h1 {
+  font-size:40px;
+}
+
+.btn {
+  background:#e60000;
+  padding:12px 25px;
+  text-decoration:none;
+  color:white;
+  border-radius:25px;
+}
+
+/* AUTOT */
+.section {
+  padding:60px 20px;
+}
+
+.cars {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+}
+
+.car {
+  background:#1a1a1a;
+  width:280px;
+  border-radius:12px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.car:hover {
+  transform:translateY(-5px);
+}
+
+.car img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.car h3 {
+  padding:10px;
+}
+
+.car a {
+  display:block;
+  background:#e60000;
+  text-align:center;
+  padding:10px;
+  color:white;
+  text-decoration:none;
+}
+
+/* RAHOITUS */
+.finance input {
+  padding:10px;
+  margin:5px;
+  width:200px;
+  background:#222;
+  border:none;
+  color:white;
+}
+
+.finance button {
+  padding:10px 20px;
+  background:#e60000;
+  border:none;
+  color:white;
+}
+
+/* FOOTER */
+footer {
+  background:#111;
+  padding:40px;
+  text-align:center;
+}
+
+@keyframes fade {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</nav>
+
+<div class="menu" id="menu">
+  <a href="#">Etusivu</a>
+  <a href="#autot">Autot</a>
+  <a href="#yhteys">Yhteystiedot</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Ari Sipilä Oy</h1>
+  <p>Luotettava autokauppa Salossa</p>
+  <a href="#autot" class="btn">Katso autot</a>
+</div>
+
+<!-- AUTOT -->
+<div class="section" id="autot">
+  <h2 style="text-align:center;">Suosituimmat autot</h2>
+
+  <div class="cars">
+
+    <!-- 6 AUTOA -->
+    <div class="car">
+      <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8">
+      <h3>Mercedes-Benz C</h3>
+      <a href="https://arisipila.fi/autot/mercedes-benz-c-15632965/" target="_blank">Katso auto</a>
+    </div>
+
+    <div class="car">
+      <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a">
+      <h3>Volvo S90</h3>
+      <a href="https://arisipila.fi/autot/volvo-s90-15570415/" target="_blank">Katso auto</a>
+    </div>
+
+    <div class="car">
+      <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c">
+      <h3>Dodge Ram</h3>
+      <a href="https://arisipila.fi/autot/dodge-ram-15570445/" target="_blank">Katso auto</a>
+    </div>
+
+    <div class="car">
+      <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d">
+      <h3>BMW 740</h3>
+      <a href="https://arisipila.fi/autot/bmw-740-15507916/" target="_blank">Katso auto</a>
+    </div>
+
+    <div class="car">
+      <img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def">
+      <h3>Renault Arkana</h3>
+      <a href="https://arisipila.fi/autot/renault-arkana-15503600/" target="_blank">Katso auto</a>
+    </div>
+
+    <div class="car">
+      <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b">
+      <h3>Jeep Compass</h3>
+      <a href="https://arisipila.fi/autot/jeep-compass-15401658/" target="_blank">Katso auto</a>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top:30px;">
+    <a href="#kaikki" class="btn">Näytä kaikki autot</a>
+  </div>
+</div>
+
+<!-- RAHOITUS -->
+<div class="section finance">
+  <h2>Rahoituslaskuri</h2>
+
+  <input id="price" placeholder="Auton hinta">
+  <input id="down" placeholder="Käsiraha">
+  <input id="months" placeholder="Kuukaudet">
+
+  <br>
+  <button onclick="calc()">Laske</button>
+
+  <p id="result"></p>
+</div>
+
+<!-- YHTEYS -->
+<footer id="yhteys">
+  <h2>Yhteystiedot</h2>
+  <p>Arto Sipilä</p>
+  <p>Ari Sipilä</p>
+  <p>📍 Myllyojankatu 26, Salo</p>
+  <p>📞 0400 525 376</p>
+  <p>📧 myynti@arisipila.fi</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  let menu = document.getElementById("menu");
+  menu.style.right = (menu.style.right === "0px") ? "-250px" : "0px";
+}
+
+function calc(){
+  let p = price.value - down.value;
+  let r = 0.06/12;
+  let m = months.value;
+  let monthly = (p*r)/(1-Math.pow(1+r,-m));
+  result.innerText = "Kuukausierä: " + monthly.toFixed(2) + " €/kk";
+}
+</script>
+
+</body>
+</html>
